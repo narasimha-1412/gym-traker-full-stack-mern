@@ -1,12 +1,11 @@
 import { useEffect, useState } from 'react'
-import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
-import SportsGymnasticsIcon from '@mui/icons-material/SportsGymnastics'
+import { FitnessCenterIcon, KettlebellIcon, WeightLifterIcon } from '@/app/icons'
 import { Box } from '@mui/material'
 import { useAppSelector } from '@/app/hooks'
 import { selectLoaderActive } from './uiSlice'
 import { colors } from '@/app/theme'
 
-const ICONS = [FitnessCenterIcon, SportsGymnasticsIcon, FitnessCenterIcon]
+const ICONS = [FitnessCenterIcon, WeightLifterIcon, KettlebellIcon]
 
 export default function AppLoader() {
   const active = useAppSelector(selectLoaderActive)

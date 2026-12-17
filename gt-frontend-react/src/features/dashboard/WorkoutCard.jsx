@@ -7,9 +7,7 @@ import {
   ListItemIcon,
   ListItemText,
 } from '@mui/material'
-import MoreVertIcon from '@mui/icons-material/MoreVert'
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
+import { MoreVertIcon, EditOutlinedIcon, DeleteOutlineIcon } from '@/app/icons'
 import { useState } from 'react'
 import { colors } from '@/app/theme'
 

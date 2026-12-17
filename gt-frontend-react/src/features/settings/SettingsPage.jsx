@@ -14,18 +14,20 @@ import {
   Button,
   InputAdornment,
 } from '@mui/material'
-import ArrowBackIcon from '@mui/icons-material/ArrowBack'
-import LogoutIcon from '@mui/icons-material/Logout'
-import AccountOutlineIcon from '@mui/icons-material/PersonOutlined'
-import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined'
-import LockPlusOutlinedIcon from '@mui/icons-material/LockReset'
-import LockCheckOutlinedIcon from '@mui/icons-material/VerifiedUserOutlined'
-import ViewSplitHorizontalIcon from '@mui/icons-material/ViewColumn'
-import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
-import DirectionsRunIcon from '@mui/icons-material/DirectionsRun'
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
-import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
+import {
+  ArrowBackIcon,
+  LogoutIcon,
+  AccountOutlineIcon,
+  EmailOutlinedIcon,
+  LockOutlinedIcon,
+  LockPlusOutlinedIcon,
+  LockCheckOutlinedIcon,
+  ViewSplitHorizontalIcon,
+  FitnessCenterIcon,
+  ArmFlexIcon,
+  VisibilityOutlinedIcon,
+  VisibilityOffOutlinedIcon,
+} from '@/app/icons'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { colors } from '@/app/theme'
 import { selectIsAdmin, selectUser, selectLimits } from '@/features/auth/authSlice'
@@ -515,7 +517,7 @@ export default function SettingsPage() {
                     inputMode: 'numeric',
                     startAdornment: (
                       <InputAdornment position="start">
-                        <DirectionsRunIcon sx={{ color: colors.muted, fontSize: 20 }} />
+                        <ArmFlexIcon sx={{ color: colors.muted, fontSize: 20 }} />
                       </InputAdornment>
                     ),
                   },

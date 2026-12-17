@@ -1,11 +1,14 @@
 import { Snackbar, Alert, IconButton } from '@mui/material'
-import CloseIcon from '@mui/icons-material/Close'
-import CheckCircleOutlineIcon from '@mui/icons-material/CheckCircleOutlined'
-import ErrorOutlineIcon from '@mui/icons-material/ErrorOutlined'
-import WarningAmberIcon from '@mui/icons-material/WarningAmber'
-import InfoOutlinedIcon from '@mui/icons-material/InfoOutlined'
+import {
+  CloseIcon,
+  CheckCircleOutlineIcon,
+  ErrorOutlineIcon,
+  WarningAmberIcon,
+  InfoOutlinedIcon,
+} from '@/app/icons'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { snackbarClosed, selectSnackbar } from './uiSlice'
+import { selectLoggedIn } from '@/features/auth/authSlice'
 import { colors } from '@/app/theme'
 
 const ICONS = {
@@ -32,6 +35,7 @@ const ICON_COLORS = {
 export default function AppSnackbar() {
   const dispatch = useAppDispatch()
   const snackbar = useAppSelector(selectSnackbar)
+  const loggedIn = useAppSelector(selectLoggedIn)
   const Icon = ICONS[snackbar.type] || ICONS.info
 
   return (
@@ -43,11 +47,12 @@ export default function AppSnackbar() {
         if (reason !== 'clickaway') dispatch(snackbarClosed())
       }}
       anchorOrigin={{ vertical: 'top', horizontal: 'right' }}
-      sx={{ mt: 1.5, mr: 1.5 }}
+      // Like Vue: sit below the page header when there is one
+      sx={{ mt: loggedIn ? '68px' : 1.5, mr: 1.5 }}
     >
       <Alert
         severity={snackbar.type}
-        icon={<Icon sx={{ color: ICON_COLORS[snackbar.type] || colors.blue }} />}
+        icon={<Icon sx={{ fontSize: 20, color: ICON_COLORS[snackbar.type] || colors.blue }} />}
         action={
           <IconButton
             size="small"
@@ -66,9 +71,10 @@ export default function AppSnackbar() {
           border: `1px solid ${BORDERS[snackbar.type] || BORDERS.info}`,
           borderRadius: colors.radiusBtn,
           boxShadow: '0 12px 32px rgba(0, 0, 0, 0.45)',
+          py: 1,
           alignItems: 'flex-start',
-          '& .MuiAlert-message': { py: 0.25, fontSize: '0.875rem', lineHeight: 1.4 },
-          '& .MuiAlert-icon': { py: 0.5 },
+          '& .MuiAlert-message': { py: 1, fontSize: '0.875rem', lineHeight: 1.4 },
+          '& .MuiAlert-icon': { py: 1 },
         }}
       >
         {snackbar.message}

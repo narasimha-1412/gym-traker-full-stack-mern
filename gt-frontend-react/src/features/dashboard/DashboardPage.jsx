@@ -18,12 +18,14 @@ import {
   Button,
   InputAdornment,
 } from '@mui/material'
-import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
-import PeopleOutlineIcon from '@mui/icons-material/PeopleOutlined'
-import SettingsOutlinedIcon from '@mui/icons-material/SettingsOutlined'
-import RefreshIcon from '@mui/icons-material/Refresh'
-import AddIcon from '@mui/icons-material/Add'
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
+import {
+  FitnessCenterIcon,
+  PeopleOutlineIcon,
+  SettingsOutlinedIcon,
+  RefreshIcon,
+  AddIcon,
+  EditOutlinedIcon,
+} from '@/app/icons'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { colors } from '@/app/theme'
 import { selectIsAdmin, selectUser } from '@/features/auth/authSlice'
@@ -244,6 +246,7 @@ export default function DashboardPage() {
                   width: 36,
                   height: 36,
                   background: colors.gradient,
+                  color: colors.textSoft,
                   fontSize: '0.75rem',
                   fontWeight: 700,
                 }}
@@ -360,8 +363,8 @@ export default function DashboardPage() {
           textColor="primary"
           indicatorColor="primary"
         >
-          <Tab value="workouts" label="Workouts" sx={{ textTransform: 'none', fontWeight: 600 }} />
-          <Tab value="splits" label="Splits" sx={{ textTransform: 'none', fontWeight: 600 }} />
+          <Tab value="workouts" label="Workouts" />
+          <Tab value="splits" label="Splits" />
         </Tabs>
 
         <Box sx={{ minHeight: 120 }}>

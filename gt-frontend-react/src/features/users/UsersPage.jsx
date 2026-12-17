@@ -14,19 +14,21 @@ import {
   CircularProgress,
   InputAdornment,
 } from '@mui/material'
-import ArrowBackIcon from '@mui/icons-material/ArrowBack'
-import PersonOutlineIcon from '@mui/icons-material/PersonOutlined'
-import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined'
-import ContentCopyIcon from '@mui/icons-material/ContentCopy'
-import SearchIcon from '@mui/icons-material/Search'
-import CloseIcon from '@mui/icons-material/Close'
-import MoreVertIcon from '@mui/icons-material/MoreVert'
-import StarIcon from '@mui/icons-material/Star'
-import LockResetIcon from '@mui/icons-material/LockReset'
-import PersonOffIcon from '@mui/icons-material/PersonOff'
-import PersonIcon from '@mui/icons-material/Person'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
+import {
+  ArrowBackIcon,
+  PersonOutlineIcon,
+  EmailOutlinedIcon,
+  LockOutlinedIcon,
+  ContentCopyIcon,
+  SearchIcon,
+  CloseIcon,
+  MoreVertIcon,
+  StarIcon,
+  LockResetIcon,
+  PersonOffIcon,
+  PersonIcon,
+  DeleteOutlineIcon,
+} from '@/app/icons'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { colors } from '@/app/theme'
 import {

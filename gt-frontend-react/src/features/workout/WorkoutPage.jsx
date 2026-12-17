@@ -19,17 +19,19 @@ import {
   Button,
   InputAdornment,
 } from '@mui/material'
-import ArrowBackIcon from '@mui/icons-material/ArrowBack'
-import AddIcon from '@mui/icons-material/Add'
-import ChevronUpIcon from '@mui/icons-material/KeyboardArrowUp'
-import ChevronDownIcon from '@mui/icons-material/KeyboardArrowDown'
-import MoreVertIcon from '@mui/icons-material/MoreVert'
-import EditOutlinedIcon from '@mui/icons-material/EditOutlined'
-import DeleteOutlineIcon from '@mui/icons-material/DeleteOutlined'
-import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
-import DirectionsRunIcon from '@mui/icons-material/DirectionsRun'
-import ScaleIcon from '@mui/icons-material/Scale'
-import NotesIcon from '@mui/icons-material/Notes'
+import {
+  ArrowBackIcon,
+  AddIcon,
+  ChevronUpIcon,
+  ChevronDownIcon,
+  MoreVertIcon,
+  EditOutlinedIcon,
+  DeleteOutlineIcon,
+  WeightLifterIcon,
+  ArmFlexIcon,
+  ScaleIcon,
+  NotesIcon,
+} from '@/app/icons'
 import { useAppDispatch, useAppSelector } from '@/app/hooks'
 import { colors } from '@/app/theme'
 import { snack } from '@/features/ui/uiSlice'
@@ -258,7 +260,7 @@ export default function WorkoutPage() {
         >
           {draft.exercises.length === 0 ? (
             <Box sx={{ p: '48px 20px', textAlign: 'center', color: colors.muted }}>
-              <FitnessCenterIcon
+              <WeightLifterIcon
                 sx={{
                   fontSize: 40,
                   opacity: 0.5,
@@ -586,7 +588,7 @@ export default function WorkoutPage() {
                 input: {
                   startAdornment: (
                     <InputAdornment position="start">
-                      <DirectionsRunIcon sx={{ color: colors.muted, fontSize: 20 }} />
+                      <ArmFlexIcon sx={{ color: colors.muted, fontSize: 20 }} />
                     </InputAdornment>
                   ),
                 },

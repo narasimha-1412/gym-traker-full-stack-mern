@@ -1,12 +1,14 @@
 import { useState } from 'react'
 import { useNavigate } from 'react-router-dom'
 import { Box, Card, TextField, IconButton, InputAdornment } from '@mui/material'
-import FitnessCenterIcon from '@mui/icons-material/FitnessCenter'
-import EmailOutlinedIcon from '@mui/icons-material/EmailOutlined'
-import LockOutlinedIcon from '@mui/icons-material/LockOutlined'
-import VisibilityOutlinedIcon from '@mui/icons-material/VisibilityOutlined'
-import VisibilityOffOutlinedIcon from '@mui/icons-material/VisibilityOffOutlined'
-import ArrowForwardIcon from '@mui/icons-material/ArrowForward'
+import {
+  FitnessCenterIcon,
+  EmailOutlinedIcon,
+  LockOutlinedIcon,
+  VisibilityOutlinedIcon,
+  VisibilityOffOutlinedIcon,
+  ArrowForwardIcon,
+} from '@/app/icons'
 import { useAppDispatch } from '@/app/hooks'
 import { login } from '@/features/auth/authSlice'
 import { colors } from '@/app/theme'
