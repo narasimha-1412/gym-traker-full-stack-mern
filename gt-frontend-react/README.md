@@ -44,7 +44,7 @@ Vite is configured with `server.host: true` so the container is reachable at `ht
 | -------------- | -------- | ----------------------- | ------------------ |
 | `VITE_API_URL` | No       | `http://localhost:5000` | Backend API origin |
 
-In production, the page origin must be listed in the API’s `CORS_ORIGINS`, and `VITE_API_URL` must point at that API (HTTPS). Auth uses cookies (`withCredentials`), so CORS cannot be `*`. The API sets the refresh cookie with `SameSite=None; Secure` so it is sent on cross-origin requests.
+On Vercel, `vercel.json` proxies `/api/*` to the API project, so set `VITE_API_URL=/` and the browser calls the API on the page's own origin. This keeps the refresh cookie first-party (not blocked as a third-party cookie). The page origin must still be listed in the API's `CORS_ORIGINS`, because browsers send `Origin` on writes. Auth uses cookies (`withCredentials`), so CORS cannot be `*`.
 
 ## Conventions
 
@@ -61,6 +61,7 @@ In production, the page origin must be listed in the API’s `CORS_ORIGINS`, and
 - `src/app/hooks.js` — typed `useAppDispatch` / `useAppSelector`
 - `src/app/router.jsx` — route table with `ProtectedRoute` / `GuestRoute`
 - `src/app/theme.js` — MUI dark theme (same palette as the Vue app)
+- `src/app/icons.jsx` — Material Design Icons (`@mdi/js`, same set as the Vue app) wrapped as MUI `SvgIcon` components
 
 ### API layer
 
@@ -84,7 +85,7 @@ Call chain: **slice thunk → `api/*.js` → `api/http.js` → `api/client.js` �
 ### Routing
 
 - React Router in `src/app/router.jsx`
-- Static hosts: `public/_redirects` rewrites all paths to `index.html`
+- Vercel: `vercel.json` rewrites all non-API paths to `index.html` (`public/_redirects` does the same on Netlify / Render-style hosts)
 - Session bootstrap (`refresh` + `/me`) in `main.jsx` before the first render
 - Auth routes require `loggedIn`; guest routes (`/login`) redirect when already logged in
 - Admin routes (`/users`) require `role === 'admin'`
@@ -103,6 +104,7 @@ gt-frontend-react/
 ├── index.html
 ├── package.json
 ├── vite.config.js
+├── vercel.json
 ├── Dockerfile
 ├── .dockerignore
 ├── .env.example
@@ -115,6 +117,7 @@ gt-frontend-react/
     │   ├── store.js
     │   ├── hooks.js
     │   ├── router.jsx
+    │   ├── icons.jsx
     │   └── theme.js
     ├── api/
     │   ├── client.js

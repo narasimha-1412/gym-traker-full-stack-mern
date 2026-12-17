@@ -44,7 +44,7 @@ Vite is configured with `server.host: true` so the container is reachable at `ht
 | -------------- | -------- | ----------------------- | ------------------ |
 | `VITE_API_URL` | No       | `http://localhost:5000` | Backend API origin |
 
-In production, the page origin must be listed in the API’s `CORS_ORIGINS`, and `VITE_API_URL` must point at that API (HTTPS). Auth uses cookies (`withCredentials`), so CORS cannot be `*`. The API sets the refresh cookie with `SameSite=None; Secure` so it is sent on cross-origin requests (e.g. Render static site + Render API).
+On Vercel, `vercel.json` proxies `/api/*` to the API project, so set `VITE_API_URL=/` and the browser calls the API on the page's own origin. This keeps the refresh cookie first-party (not blocked as a third-party cookie). The page origin must still be listed in the API's `CORS_ORIGINS`, because browsers send `Origin` on writes. Auth uses cookies (`withCredentials`), so CORS cannot be `*`.
 
 ## Conventions
 
@@ -94,7 +94,7 @@ Call chain: **store → `*.services.js` → `base/api.js` → `base/appAxios.js`
 ### Routing
 
 - Router: `src/router/index.js` (history mode)
-- Static hosts: `public/_redirects` rewrites all paths to `index.html` so refresh on `/workout/:id` etc. does not 404
+- Vercel: `vercel.json` rewrites all non-API paths to `index.html` so refresh on `/workout/:id` etc. does not 404 (`public/_redirects` does the same on Netlify / Render-style hosts)
 - App bootstraps session (`refresh` + `/me`) in `main.js` before mounting
 - Auth routes require `app.loggedIn`; guest routes (`/login`) redirect when already logged in
 - Admin routes (`/users`) require `app.isAdmin`
@@ -141,6 +141,7 @@ gt-frontend/
 ├── index.html
 ├── package.json
 ├── vite.config.js
+├── vercel.json
 ├── Dockerfile
 ├── .dockerignore
 ├── .env.example

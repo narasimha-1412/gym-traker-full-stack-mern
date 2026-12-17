@@ -77,7 +77,9 @@ Never commit `.env`.
 
 ### Entry points
 
-- `src/server.js` — connect DB, then listen
+- `src/server.js` — connect DB, then listen (local / Docker)
+- `api/index.js` — Vercel serverless entry: connects DB once per warm instance, then hands each request to the Express app
+- `vercel.json` — routes every request to `api/index.js`; region `bom1` (Mumbai, next to the Atlas cluster)
 - `src/app.js` — Express app (trust proxy, Helmet, CORS + credentials, cookies, JSON limit, logger, routes, errors)
 
 ### Config
@@ -122,11 +124,12 @@ Never commit `.env`.
 ### HTTP hardening
 
 - **Helmet** — sets common security headers (e.g. `X-Content-Type-Options`, frame guards)
-- **`trust proxy`** — `app.set('trust proxy', 1)` so Secure cookies work behind Render / similar TLS proxies
+- **`trust proxy`** — `app.set('trust proxy', 1)` so Secure cookies work behind Vercel / similar TLS proxies
 ### CORS & cookies
 
 - **Dev**: `localhost` / `127.0.0.1` (any port) allowed; optional `CORS_ORIGINS`
 - **Prod** (`NODE_ENV=production`): `CORS_ORIGINS` required — only those origins + no-Origin tools
+- **On Vercel** the frontends proxy `/api/*` to this API (same-origin for the browser), but browsers still send `Origin` on writes, so `CORS_ORIGINS` must list both frontend origins
 - Refresh cookie: `httpOnly`; `secure` + `sameSite: 'none'` in production (SPA on a different origin); `path: /api/auth`
 
 ### API response envelope
@@ -165,6 +168,9 @@ gt-backend/
 ├── .env.example
 ├── .gitignore
 ├── .cursorignore
+├── vercel.json
+├── api/
+│   └── index.js
 └── src/
     ├── app.js
     ├── server.js
